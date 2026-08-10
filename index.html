@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Cat Family</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #4d3558;
+      background:
+        radial-gradient(circle at 20% 20%, #fff7b8 0 7%, transparent 8%),
+        linear-gradient(160deg, #ffd8e8, #d9f4ff 55%, #e6ffd8);
+    }
+
+    main {
+      width: min(90vw, 760px);
+      padding: 3rem 2rem;
+      text-align: center;
+      border: 3px solid rgba(255,255,255,.8);
+      border-radius: 2rem;
+      background: rgba(255,255,255,.64);
+      box-shadow: 0 1.5rem 4rem rgba(87, 63, 99, .2);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 0 0 .4rem;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      line-height: 1;
+    }
+
+    p {
+      margin: .8rem 0 2.2rem;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+    }
+
+    .family {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      gap: clamp(.3rem, 2vw, 1rem);
+      font-size: clamp(3.3rem, 12vw, 7rem);
+      filter: drop-shadow(0 .7rem .5rem rgba(77, 53, 88, .16));
+    }
+
+    .cat {
+      display: inline-block;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+
+    .cat:nth-child(2) { animation-delay: .15s; font-size: .82em; }
+    .cat:nth-child(3) { animation-delay: .3s; font-size: .72em; }
+    .cat:nth-child(4) { animation-delay: .45s; font-size: .64em; }
+
+    @keyframes bounce {
+      0%, 55%, 100% { transform: translateY(0) rotate(0); }
+      65% { transform: translateY(-.18em) rotate(-4deg); }
+      75% { transform: translateY(0) rotate(4deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cat { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Happy!</h1>
+    <p>A happy family of four cats</p>
+    <div class="family" role="img" aria-label="A family of four happy cats">
+      <span class="cat">🐱</span>
+      <span class="cat">😸</span>
+      <span class="cat">😺</span>
+      <span class="cat">😻</span>
+    </div>
+  </main>
+</body>
+</html>
